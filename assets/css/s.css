@@ -622,3 +622,5 @@ a{color:inherit}
 /* transparent top bar: only the pill and the button float */
 .top.solid{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
 .nav{background:rgba(255,255,255,.62);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+/* no frame around the nav: links float on their own */
+.nav{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
