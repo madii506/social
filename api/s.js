@@ -269,13 +269,14 @@ export default async function handler(req, res) {
     }
     if (a === 'pairs') {
       const hit = cache.get('pairs'); if (hit && Date.now() - hit.t < 120000) return res.status(200).json(hit.v);
-      const SOLM = 'So11111111111111111111111111111111111111112', want = ['SOL', 'SPYx', 'NVDAx', 'TSLAx', 'HOODx', 'MSTRx', 'AAPLx', 'QQQx'];
-      const rows = await Promise.all(want.map(async sym => {
-        try {
-          const j = await get(`${JUP}/search?query=${encodeURIComponent(sym === 'SOL' ? SOLM : sym)}`, {}, 120000);
-          const c = (Array.isArray(j) ? j : []).filter(t => sym === 'SOL' ? t.id === SOLM : t.symbol === sym).sort((x, y) => (+!!y.isVerified - +!!x.isVerified) || ((y.liquidity || 0) - (x.liquidity || 0)))[0];
-          return c ? { symbol: sym, mint: c.id, price: n(c.usdPrice), change: n(c.stats24h && c.stats24h.priceChange), icon: /^https:\/\//.test(c.icon || '') ? c.icon : null } : { symbol: sym };
-        } catch { return { symbol: sym }; }
+      // xStocks mints from Backed; each one is checked against Jupiter's symbol before it is used
+      const P = [['SOL', 'So11111111111111111111111111111111111111112'], ['SPYx', 'XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W'], ['NVDAx', 'Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh'], ['TSLAx', 'XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB'], ['HOODx', 'XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg'], ['MSTRx', 'XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ'], ['AAPLx', 'XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp'], ['QQQx', 'Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ']];
+      const row = (sym, c) => c ? { symbol: sym, mint: c.id, price: n(c.usdPrice), change: n(c.stats24h && c.stats24h.priceChange), icon: /^https:\/\//.test(c.icon || '') ? c.icon : null } : { symbol: sym };
+      const byId = new Map();
+      try { const j = await get(`${JUP}/search?query=${P.map(x => x[1]).join(',')}`, {}, 120000); for (const t of (Array.isArray(j) ? j : [])) byId.set(t.id, t); } catch { }
+      const rows = await Promise.all(P.map(async ([sym, mint]) => {
+        const c = byId.get(mint); if (c && String(c.symbol || '').toLowerCase() === sym.toLowerCase()) return row(sym, c);
+        try { const j = await get(`${JUP}/search?query=${encodeURIComponent(sym)}`, {}, 120000); return row(sym, (Array.isArray(j) ? j : []).filter(t => String(t.symbol || '').toLowerCase() === sym.toLowerCase()).sort((x, y) => (+!!y.isVerified - +!!x.isVerified) || ((y.liquidity || 0) - (x.liquidity || 0)))[0]); } catch { return { symbol: sym }; }
       }));
       const v = { t: Date.now(), rows }; cache.set('pairs', { t: Date.now(), v }); return res.status(200).json(v);
     }
