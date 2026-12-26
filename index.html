@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOCIAL</title>
-<meta name="description" content="The anonymous social network for on-chain activity. Verified by the chain. Known by no one.">
+<meta name="description" content="The anonymous social network for on-chain activity.">
 <meta property="og:title" content="SOCIAL">
-<meta property="og:description" content="The anonymous social network for on-chain activity. Verified by the chain. Known by no one.">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:description" content="The anonymous social network for on-chain activity.">
+<meta property="og:url" content="https://social-red-six.vercel.app/">
+<meta property="og:image" content="https://social-red-six.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="/og.jpg">
+<meta name="twitter:image" content="https://social-red-six.vercel.app/og.jpg">
 <meta name="theme-color" content="#f3f3f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/s.css?v=7">
+<link rel="stylesheet" href="/assets/css/s.css?v=8">
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -36,7 +37,6 @@
 <section class="hero" id="top">
   <div class="hero-l">
     <h1 class="split">The anonymous social network <em>for on-chain activity.</em></h1>
-    <p class="hook rv">Verified by the chain. Known by no one.</p>
     <div class="cta rv"><a class="btn dark mag" href="#lookup">Look up a dev</a><a class="btn mag" href="#board">See the live board</a></div>
   </div>
   <div class="hero-r">
@@ -51,14 +51,6 @@
     <div class="toast" id="toast"><b><span class="dot"></span>Newest launch</b><span id="toastTxt">Reading the launchpads…</span></div>
   </div>
 </section>
-
-<div class="stats rv" id="stats">
-  <div><b data-k="med">—</b><span>median coins per dev wallet</span></div>
-  <div><b data-k="serial">—</b><span>from wallets with 100+ coins</span></div>
-  <div><b data-k="first">—</b><span>from first-time wallets</span></div>
-  <div><b data-k="max">—</b><span>most coins from one wallet</span></div>
-</div>
-<p class="stats-note rv" id="statsNote">Live from Jupiter's token data for the newest Solana launches. Refreshed every few seconds.</p>
 
 <div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
 
@@ -413,15 +405,12 @@
     <details class="rv"><summary>How does launching on pump.fun work here?</summary><p>Your wallet creates the coin and pays for it. SOCIAL stores the image and details, PumpPortal builds the pump.fun transaction, you sign it in your wallet, and a fresh mint key made in this page signs it too. SOCIAL never holds your keys or your SOL. PumpPortal adds its own small fee to the first buy, and your wallet shows every amount before you sign.</p></details>
     <details class="rv"><summary>Why does StonkFun open in its own tab?</summary><p>A StonkFun coin is paired with a stock or token and set up by StonkFun itself, so the launch happens on StonkFun's site. SOCIAL gets your details and image ready, and once the coin is live you can record it under your anon ID from the dev wallet.</p></details>
     <details class="rv"><summary>What does signing a launch with my anon ID record?</summary><p>One memo on Solana with the coin's address, your anon ID's public key and its signature, sent from the coin's dev wallet. The board shows a coin only when both check out: the signature matches the anon ID and the sender is the wallet that created the coin. It links your coins to each other, not to you.</p></details>
-    <details class="rv"><summary>Is SOCIAL part of pump.fun or StonkFun?</summary><p>No. SOCIAL is independent and not affiliated with pump.fun, PumpPortal or StonkFun. It uses their public tools and links to their sites.</p></details>
-    <details class="rv"><summary>What is a signed post?</summary><p>A message signed by your anon ID, an Ed25519 key made and kept in this browser. The link carries the message, the public key and the signature, so anyone who opens it can check the post came from that anon without learning who it is. The key holds no funds. Clear this site's data and it is gone; New ID makes a fresh one.</p></details>
-    <details class="rv"><summary>Where does the Exposure read come from?</summary><p>Straight from Solana: the wallet's balance, the tokens it holds, its latest 1,000 transactions, the wallet that paid it first and who else that wallet paid. A tell is a fact an observer could use to link the wallet to others. It is a count of public facts, not a judgement.</p></details>
-  </div>
+    </div>
 </section>
 </main>
 
 <div class="sr" aria-live="polite" id="sr"></div>
 <script src="/assets/js/vendor/nacl-fast.min.js"></script>
-<script type="module" src="/assets/js/app.js?v=7"></script>
+<script type="module" src="/assets/js/app.js?v=8"></script>
 </body>
 </html>
