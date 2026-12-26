@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOCIAL</title>
+<meta name="description" content="The anonymous social network for on-chain activity. Verified by the chain. Known by no one.">
+<meta property="og:title" content="SOCIAL">
+<meta property="og:description" content="The anonymous social network for on-chain activity. Verified by the chain. Known by no one.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.jpg">
+<meta name="theme-color" content="#f3f3f1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/s.css?v=7">
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="840" y1="170" x2="170" y2="840"><stop offset="0" stop-color="#2BD9F5"/><stop offset=".48" stop-color="#3A7BFA"/><stop offset="1" stop-color="#8B4DF7"/></linearGradient><symbol id="bub" viewBox="140 180 720 640"><path fill="url(#sg)" d="M500 196 C700 196 846 316 846 472 C846 628 700 748 500 748 C452 748 406 741 364 728 C318 770 252 800 176 806 C214 772 238 728 246 684 C188 634 154 556 154 472 C154 316 300 196 500 196 Z"/><g transform="translate(500,470) scale(.62) translate(-500,-460)"><path fill="#fff" fill-rule="evenodd" d="M500 395 C560 360 690 338 790 368 C846 385 884 410 906 436 C884 500 824 560 732 576 C652 590 578 562 536 520 L500 506 L464 520 C422 562 348 590 268 576 C176 560 116 500 94 436 C116 410 154 385 210 368 C310 338 440 360 500 395 Z M566 470 C602 418 722 404 768 452 C736 502 612 516 566 470 Z M434 470 C398 418 278 404 232 452 C264 502 388 516 434 470 Z"/></g></symbol></defs></svg>
+<header class="top">
+  <span></span>
+  <nav class="nav" id="nav">
+    <a href="#chain">Live</a><a href="#board">Board</a><a href="#serial">Network</a><a href="#lookup">Look up</a><a href="#expo">Exposure</a><a href="#keys">Anon keys</a><a href="#launch">Launch</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="top-r"><a class="btn dark sm" href="#lookup">Look up a dev</a></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-l">
+    <h1 class="split">The anonymous social network <em>for on-chain activity.</em></h1>
+    <p class="hook rv">Verified by the chain. Known by no one.</p>
+    <div class="cta rv"><a class="btn dark mag" href="#lookup">Look up a dev</a><a class="btn mag" href="#board">See the live board</a></div>
+  </div>
+  <div class="hero-r">
+    <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+    <svg class="mark" viewBox="140 180 720 640" aria-hidden="true"><defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="840" y1="170" x2="170" y2="840"><stop offset="0" stop-color="#2BD9F5"/><stop offset=".48" stop-color="#3A7BFA"/><stop offset="1" stop-color="#8B4DF7"/></linearGradient></defs>
+      <path fill="url(#hg)" d="M500 196 C700 196 846 316 846 472 C846 628 700 748 500 748 C452 748 406 741 364 728 C318 770 252 800 176 806 C214 772 238 728 246 684 C188 634 154 556 154 472 C154 316 300 196 500 196 Z"/>
+      <g transform="translate(500,470) scale(.62) translate(-500,-460)"><path fill="#fff" fill-rule="evenodd" d="M500 395 C560 360 690 338 790 368 C846 385 884 410 906 436 C884 500 824 560 732 576 C652 590 578 562 536 520 L500 506 L464 520 C422 562 348 590 268 576 C176 560 116 500 94 436 C116 410 154 385 210 368 C310 338 440 360 500 395 Z M566 470 C602 418 722 404 768 452 C736 502 612 516 566 470 Z M434 470 C398 418 278 404 232 452 C264 502 388 516 434 470 Z"/></g>
+    </svg>
+    <div class="tc chain" id="chainCard"><b><span class="dot"></span>Solana · live</b><div class="slot mono" id="slotN">—</div><small>current slot</small><div class="tc-row"><span><em id="tpsN">—</em> tx/s</span><span><em id="utpsN">—</em> non-vote</span></div><div class="ep"><i id="epBar"></i></div><small id="epTxt">epoch —</small></div>
+    <div class="tc idc" id="idCard"><b>Your anon ID</b><div class="idrow"><svg id="ident" viewBox="0 0 5 5" aria-label="Your anon ID pattern"></svg><div><code id="idKey">—</code><small>ed25519 · made in your browser</small></div></div><button class="btn sm" id="idNew" type="button">New ID</button></div>
+    <div class="toast" id="toast"><b><span class="dot"></span>Newest launch</b><span id="toastTxt">Reading the launchpads…</span></div>
+  </div>
+</section>
+
+<div class="stats rv" id="stats">
+  <div><b data-k="med">—</b><span>median coins per dev wallet</span></div>
+  <div><b data-k="serial">—</b><span>from wallets with 100+ coins</span></div>
+  <div><b data-k="first">—</b><span>from first-time wallets</span></div>
+  <div><b data-k="max">—</b><span>most coins from one wallet</span></div>
+</div>
+<p class="stats-note rv" id="statsNote">Live from Jupiter's token data for the newest Solana launches. Refreshed every few seconds.</p>
+
+<div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
+
+<!-- MANIFESTO: lights up as you scroll -->
+<section class="mani" id="mani">
+  <div class="mani-pin"><p class="mani-t" id="maniT">Everything you do on-chain is public. Every launch, every trade, every wallet you fund. The chain remembers all of it, and so does everyone watching. SOCIAL keeps the activity and drops the name: a network where what you did is verified and who you are stays yours.</p></div>
+</section>
+
+<!-- 01 PROBLEM -->
+<section class="st" id="problem">
+  <header class="eyebrow rv"><span>01</span>Fresh wallet, same dev</header>
+  <h2 class="split">A rug costs one click. <em>Starting clean costs one more.</em></h2>
+  <div class="two">
+    <div class="copy rv">
+      <p>Launching a coin on pump.fun takes a name, a picture and a fresh wallet. So does launching the next one after a dump. Holders can only judge the wallet in front of them, and a new wallet has no past.</p>
+      <p>Jupiter already counts every coin each dev wallet has minted and how many of them ever migrated to a real pool. The bars show those counts for the newest launches, live. Most new coins come from wallets that have launched hundreds before.</p>
+      <p class="punch">And that is per wallet. Nothing ties one dev's wallets together. That gap is what SOCIAL closes.</p>
+    </div>
+    <div class="card dist rv">
+      <div class="card-h"><b>Coins per dev wallet</b><span class="mono" id="distN">newest launches</span></div>
+      <div class="bars" id="bars">
+        <div class="bar" data-b="0"><span>1</span><i><u></u></i><em>—</em></div>
+        <div class="bar" data-b="1"><span>2 to 9</span><i><u></u></i><em>—</em></div>
+        <div class="bar" data-b="2"><span>10 to 99</span><i><u></u></i><em>—</em></div>
+        <div class="bar" data-b="3"><span>100 to 999</span><i><u></u></i><em>—</em></div>
+        <div class="bar" data-b="4"><span>1,000+</span><i><u></u></i><em>—</em></div>
+      </div>
+      <p class="fine">Each bar is the share of the newest launches whose dev wallet had minted that many coins, counting the new one.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- RESET: a pinned scroll scene -->
+<section class="reset" id="reset" aria-label="How a fresh wallet resets a record">
+  <div class="reset-pin">
+    <div class="reset-head"><header class="eyebrow"><span>↓</span>Scroll it</header><h2 class="reset-cap" id="resetCap">A dev launches from wallet A, and dumps.</h2></div>
+    <div class="stage" id="stage">
+      <svg class="links" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path id="lA" d="M500 132 C500 200 200 196 200 262"/><path id="lB" d="M500 132 L500 262"/><path id="lC" d="M500 132 C500 200 800 196 800 262"/></svg>
+      <div class="knode" id="knode"><svg viewBox="140 180 720 640"><use href="#bub"/></svg><b>One key</b><span id="kRec">record: 0 launches</span></div>
+      <div class="wcard" data-w="A" style="--x:20%"><i class="wdot"></i><b>Wallet A</b><span class="wrec">record: <em>0</em></span><small class="wnote">clean</small><div class="coin-fall">$RUG1</div></div>
+      <div class="wcard" data-w="B" style="--x:50%"><i class="wdot"></i><b>Wallet B</b><span class="wrec">record: <em>0</em></span><small class="wnote">clean</small><div class="coin-fall">$RUG2</div></div>
+      <div class="wcard" data-w="C" style="--x:80%"><i class="wdot"></i><b>Wallet C</b><span class="wrec">record: <em>0</em></span><small class="wnote">clean</small><div class="coin-fall">$RUG3</div></div>
+    </div>
+    <div class="reset-bar"><i id="resetBar"></i></div>
+  </div>
+</section>
+
+<!-- LIVE CHAIN -->
+<section class="st wide" id="chain">
+  <header class="eyebrow rv"><span>02</span>The chain right now<em class="live" id="chainState">connecting</em></header>
+  <h2 class="split">The activity is real. <em>Here it is, minute by minute.</em></h2>
+  <div class="live2">
+    <div class="card tpsc rv">
+      <div class="card-h"><b>Solana throughput, last hour</b><span class="mono" id="tpsNow">— tx/s</span></div>
+      <svg class="chart big" id="tpsChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7BFA" stop-opacity=".28"/><stop offset="1" stop-color="#3A7BFA" stop-opacity="0"/></linearGradient><linearGradient id="ug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B4DF7" stop-opacity=".3"/><stop offset="1" stop-color="#8B4DF7" stop-opacity="0"/></linearGradient></defs><g id="tpsGrid"></g><path id="tpsArea" fill="url(#tg)"/><path id="tpsLine" fill="none" stroke="#3A7BFA" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path id="uArea" fill="url(#ug)"/><path id="uLine" fill="none" stroke="#8B4DF7" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="tpsCur" x1="0" x2="0" y1="0" y2="260" stroke="rgba(11,11,12,.25)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" opacity="0"/></svg>
+      <div class="legend mono"><span><i style="background:#3A7BFA"></i>all transactions</span><span><i style="background:#8B4DF7"></i>non-vote (people and programs)</span><span id="tpsHover" class="hov"></span></div>
+    </div>
+    <div class="live-k">
+      <div class="card kk rv tilt"><b class="mono" id="kSlot">—</b><span>current slot</span></div>
+      <div class="card kk rv tilt"><b class="mono" id="kUser">—</b><span>non-vote tx/s, last minute</span></div>
+      <div class="card kk rv tilt"><b class="mono" id="kBlock">—</b><span>average slot time</span></div>
+      <div class="card kk rv tilt"><b class="mono" id="kLaunch">—</b><span>new launches per minute</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BOARD -->
+<section class="st wide" id="board">
+  <header class="eyebrow rv"><span>03</span>The board<em class="live" id="boardState">connecting</em></header>
+  <h2 class="split">Every new launch, <em>with its dev's past.</em></h2>
+  <div class="board card rv">
+    <div class="board-bar">
+      <div class="tabs" id="tabs"><button class="on" data-t="recent">New launches</button><button data-t="trending">Trending 1h</button></div>
+      <div class="chips" id="chips"><button class="on" data-f="all">All devs</button><button data-f="first">First launch</button><button data-f="repeat">2 to 99 coins</button><button data-f="serial">100+ coins</button></div>
+      <input id="boardQ" class="field" placeholder="Filter by name or ticker" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="thead"><span>Coin</span><span>Age</span><span>Mcap</span><span>Holders</span><span>Dev coins</span><span>Migrated</span><span>Dev holds</span><span>Key</span></div>
+    <div class="rows" id="rows"><div class="empty">Reading the newest launches…</div></div>
+    <p class="fine pad">Click a row to open that dev's record. "No key" means the coin was launched without a SOCIAL key: keys open with $SOCIAL.</p>
+  </div>
+</section>
+
+
+<!-- 03 SERIAL -->
+<section class="st wide" id="serial">
+  <header class="eyebrow rv"><span>04</span>Serial launchers, right now<em class="live" id="sessState">since you opened this page</em></header>
+  <h2 class="split">The busiest wallets <em>in the trenches this hour.</em></h2>
+  <div class="ser">
+    <div class="card lb rv">
+      <div class="card-h"><b>Most coins per dev wallet</b><span class="mono" id="lbN">from launches seen live</span></div>
+      <div class="lb-list" id="lb"><div class="empty">Collecting launches…</div></div>
+    </div>
+    <div class="card net rv">
+      <div class="card-h"><b>The network, live</b><span class="mono" id="netN">every dot is a launch seen live</span></div>
+      <canvas id="net" aria-label="Live graph of new launches and their dev wallets"></canvas>
+      <div class="legend mono pad2"><span><i style="background:#e0453a"></i>100+ coin wallet</span><span><i style="background:#c98a06"></i>2 to 99</span><span><i style="background:#0f9d6b"></i>first launch</span><span><i style="background:#0b0b0c"></i>dev wallet</span></div>
+      <div class="net-tip" id="netTip" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LOOKUP -->
+<section class="st" id="lookup">
+  <header class="eyebrow rv"><span>05</span>Look up any dev</header>
+  <h2 class="split">Paste a coin or a wallet. <em>Read the record.</em></h2>
+  <p class="sub rv">A coin name, ticker or mint gives you its dev and that dev's whole count. A wallet address is read straight from Solana: SOCIAL scans its latest transactions for pump.fun launches.</p>
+  <form class="look card rv" id="lookForm" autocomplete="off">
+    <input id="lookQ" class="field big" placeholder="Coin name, ticker, mint or dev wallet" spellcheck="false">
+    <button class="btn dark" type="submit">Read the record</button>
+  </form>
+  <div id="lookOut" class="look-out"></div>
+</section>
+
+
+<!-- EXPOSURE -->
+<section class="st" id="expo">
+  <header class="eyebrow rv"><span>06</span>Exposure</header>
+  <h2 class="split">How much does your wallet <em>say about you?</em></h2>
+  <p class="sub rv">Paste any Solana wallet. SOCIAL reads what anyone can read: how old it is, how busy, what it holds, who paid it first and who else that wallet paid.</p>
+  <form class="look card rv" id="expoForm" autocomplete="off"><input id="expoQ" class="field big" placeholder="A Solana wallet address" spellcheck="false"><button class="btn dark" type="submit">Read it</button></form>
+  <div id="expoOut" class="look-out"></div>
+</section>
+
+<!-- 05 SAME DEV -->
+<section class="st" id="same" data-nav="expo">
+  <header class="eyebrow rv"><span>07</span>Same dev?</header>
+  <h2 class="split">Two fresh wallets. <em>One wallet paid for both?</em></h2>
+  <p class="sub rv">Every wallet's first SOL comes from somewhere. Paste two dev wallets: SOCIAL finds each one's first funding on Solana and checks whether one wallet paid for both, or one paid the other.</p>
+  <form class="same card rv" id="sameForm" autocomplete="off"><input id="w1" class="field big" placeholder="First wallet" spellcheck="false"><input id="w2" class="field big" placeholder="Second wallet" spellcheck="false"><button class="btn dark" type="submit">Check the link</button></form>
+  <div id="sameOut" class="look-out"></div>
+</section>
+
+<!-- BLIND: a pinned scroll scene -->
+<section class="bl" id="blind" data-nav="keys" aria-label="How a blind signature works">
+  <div class="bl-pin">
+    <div class="reset-head"><header class="eyebrow"><span>↓</span>Watch the key</header><h2 class="reset-cap" id="blCap">Your browser makes a key.</h2></div>
+    <div class="bl-stage">
+      <div class="bl-side l"><b>Your browser</b><small>holds the key</small></div>
+      <div class="bl-side r"><b>The issuer</b><small>signs what it cannot read</small></div>
+      <div class="bl-track"><i id="blLine"></i></div>
+      <div class="env" id="env"><div class="env-key mono" id="envKey">ed25519 key</div><div class="env-wrap" id="envWrap"><span>blinded</span><small class="mono" id="envHex"></small></div><div class="env-stamp" id="envStamp">signed</div></div>
+      <div class="bl-check" id="blCheck">✓ valid, and the issuer never saw it</div>
+    </div>
+    <ol class="bl-math mono" id="blMath">
+      <li>k = ed25519.keygen()<i>—</i></li>
+      <li>m′ = H(k) · rᵉ mod n<i>—</i></li>
+      <li>issuer sees m′ only<i>—</i></li>
+      <li>s′ = m′ᵈ mod n<i>—</i></li>
+      <li>s = s′ · r⁻¹ mod n<i>—</i></li>
+      <li>sᵉ ≡ H(k) mod n<i>—</i></li>
+    </ol>
+    <div class="reset-bar"><i id="blBar"></i></div>
+  </div>
+</section>
+
+<!-- 04 KEYS -->
+<section class="st" id="keys">
+  <header class="eyebrow rv"><span>08</span>Anon keys</header>
+  <h2 class="split">A key the issuer signs <em>without ever seeing it.</em></h2>
+  <div class="two">
+    <div class="copy rv">
+      <p>Your browser makes a key and blinds it: multiplies it by a random number only you know. The issuer checks you paid and signs the blinded number. Your browser removes the blinding and is left with a valid signature on your real key, one the issuer has never seen.</p>
+      <p>So the issuer can prove every key was paid for, and cannot say which payment made which key. Spinning up a new identity costs money every time. Keeping one costs nothing.</p>
+      <p class="fine">Press run. Both sides of the exchange happen in this page, with a real 2048-bit RSA key from your browser's crypto, so you can watch exactly what the issuer receives.</p>
+    </div>
+    <div class="card mint rv">
+      <div class="card-h"><div class="tabs sm" id="ktabs"><button class="on" data-k="mint" type="button">Mint a key</button><button data-k="verify" type="button">Verify a launch</button><button data-k="post" type="button">Signed post</button></div><span class="mono">RSA-2048 · Ed25519</span></div>
+      <div class="kpane" data-k="mint">
+      <ol class="steps" id="mintSteps">
+        <li data-s="0"><b>Your key</b><span>An Ed25519 key made in this page</span><code>—</code></li>
+        <li data-s="1"><b>Blinded</b><span>The only thing the issuer receives</span><code>—</code></li>
+        <li data-s="2"><b>Issuer signs</b><span>Signed with its private RSA key</span><code>—</code></li>
+        <li data-s="3"><b>Unblinded</b><span>Your browser removes the blinding</span><code>—</code></li>
+        <li data-s="4"><b>Verified</b><span>Anyone can check it, offline</span><code>—</code></li>
+      </ol>
+      <div class="row"><button class="btn dark" id="mintGo" type="button">Run it</button><button class="btn" id="signGo" type="button" disabled>Sign a launch with it</button></div>
+      <div class="msg mono" id="mintMsg"></div>
+      </div>
+      <div class="kpane" data-k="post" hidden>
+        <form class="vf" id="pf" autocomplete="off">
+          <label>Say something as your anon ID<textarea class="field ta" id="pText" maxlength="280" placeholder="Nobody will know it's you. Everybody can check it's the same anon."></textarea></label>
+          <div class="row-b" style="padding:4px 0 0"><button class="btn dark" type="submit">Sign it</button><span class="mono fine" id="pCount">0 / 280</span></div>
+        </form>
+        <div id="pOut"></div>
+      </div>
+      <div class="kpane" data-k="verify" hidden>
+        <form class="vf" id="vf" autocomplete="off">
+          <label>Public key (hex)<input class="field" id="vPk" spellcheck="false"></label>
+          <label>Statement<input class="field" id="vMsg" spellcheck="false"></label>
+          <label>Signature (hex)<input class="field" id="vSig" spellcheck="false"></label>
+          <div class="row-b" style="padding:4px 0 0"><button class="btn dark" type="submit">Verify offline</button><button class="btn" type="button" id="vFill">Use my last signed launch</button></div>
+          <div class="msg mono" id="vOut" style="padding:8px 0 0"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCH -->
+<section class="st" id="launch">
+  <header class="eyebrow rv"><span>09</span>Launch<em class="live" id="lnState">checking</em></header>
+  <h2 class="split">Launch a coin. <em>Keep the record, not the name.</em></h2>
+  <p class="sub rv">Launch on pump.fun from your own wallet, or get a StonkFun launch ready, paired with a stock. Your anon ID signs it, so every coin you make adds to one record that carries no name.</p>
+  <div class="ln">
+    <div class="card lnf rv">
+      <div class="card-h ln-h">
+        <div class="tabs sm" id="lnTabs"><button class="on" data-v="pump" type="button">pump.fun</button><button data-v="stonk" type="button">StonkFun</button></div>
+        <div class="wbox"><button class="wchip" id="wBtn" type="button">Connect wallet</button><div class="wmenu" id="wMenu" hidden></div></div>
+      </div>
+      <form id="lnForm" autocomplete="off" novalidate>
+        <div class="ln-top">
+          <label class="drop" id="lnDrop"><input type="file" id="lnImg" accept="image/png,image/jpeg,image/gif,image/webp"><span class="drop-in"><b>Drop an image</b><small>PNG, JPG, GIF or WebP, up to 2 MB</small></span><img id="lnImgPrev" alt="" hidden></label>
+          <div class="ln-id">
+            <label>Name<input class="field" id="lnName" maxlength="32" spellcheck="false"></label>
+            <label>Ticker<input class="field mono" id="lnSym" maxlength="10" spellcheck="false"></label>
+          </div>
+        </div>
+        <label>Description<textarea class="field ta" id="lnDesc" maxlength="500"></textarea></label>
+        <div class="ln-links">
+          <label>X<input class="field" id="lnX" placeholder="x.com/…" spellcheck="false"></label>
+          <label>Telegram<input class="field" id="lnTg" placeholder="t.me/…" spellcheck="false"></label>
+          <label>Website<input class="field" id="lnWeb" placeholder="https://…" spellcheck="false"></label>
+        </div>
+        <div class="vpane" data-v="pump">
+          <div class="buy"><label for="lnBuy">First buy</label><span class="buy-in"><input class="field mono" id="lnBuy" inputmode="decimal" placeholder="0"><em>SOL</em></span><small class="mono" id="lnBal"></small></div>
+          <div class="row-b"><button class="btn dark" id="lnGo" type="submit">Launch on pump.fun</button></div>
+        </div>
+        <div class="vpane" data-v="stonk" hidden>
+          <div class="pair"><span class="lab">Pair it with</span><div class="pchips" id="lnPairs"></div></div>
+          <div class="row-b"><button class="btn dark" id="lnCopy" type="button">Copy the details</button><button class="btn" id="lnSave" type="button">Save the image</button><a class="btn" id="lnOpen" href="https://stonkfun.xyz" target="_blank" rel="noopener noreferrer">Open StonkFun ↗</a></div>
+          <div class="claim"><span class="lab">Launched it? Record it under your anon ID</span><div class="claim-in"><input class="field mono" id="lnMint" placeholder="The coin's address" spellcheck="false"><button class="btn dark" id="lnClaim" type="button">Sign it</button></div></div>
+        </div>
+        <p class="lnmsg" id="lnMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="ln-side">
+      <div class="card coinc rv tilt" id="lnCard">
+        <div class="coinc-img" id="lnCardImg"><svg viewBox="140 180 720 640" aria-hidden="true"><use href="#bub"/></svg></div>
+        <div class="coinc-b">
+          <div class="coinc-t"><b id="lnCardName">Your coin</b><span class="mono" id="lnCardSym">$TICKER</span></div>
+          <span class="vpill mono" id="lnCardVenue">pump.fun · SOL curve</span>
+          <p id="lnCardDesc"></p>
+          <div class="coinc-anon"><span class="coinc-id" id="lnCardId"></span><div><b class="mono" id="lnCardAnon">anon</b><small id="lnCardRec">signs this launch</small></div></div>
+          <div class="coinc-live" id="lnLive" hidden></div>
+        </div>
+        <div class="coinc-stamp" id="lnStamp">live</div>
+      </div>
+      <ol class="steps ln-steps" id="lnSteps"></ol>
+    </div>
+  </div>
+  <div class="card lnb rv">
+    <div class="card-h"><b>Signed launches</b><span class="mono" id="lnbN">read from Solana</span></div>
+    <div class="lnb-rows" id="lnRows"><div class="empty">Reading the record from Solana…</div></div>
+  </div>
+</section>
+
+<!-- 05 HOW -->
+<section class="st how" id="how">
+  <header class="eyebrow rv"><span>10</span>How it works</header>
+  <h2 class="split">Four steps, <em>then it remembers.</em></h2>
+  <div class="how-grid">
+    <div class="how-vis"><div class="how-stick card"><div class="hv" id="hv"><div class="hv-k" id="hvK">01</div><div class="hv-t" id="hvT">Mint</div><div class="hv-line"><i id="hvBar"></i></div><div class="hv-d mono" id="hvD">key = blind(ed25519.pub) → issuer signs</div></div></div></div>
+    <div class="how-steps">
+      <article class="hs" data-k="01" data-t="Mint" data-d="key = blind(ed25519.pub) → issuer signs"><b>01 · Mint</b><h3>One paid key, anonymous from the start</h3><p>The dev's browser makes a key and blinds it. The dev pays the mint in SOL from any wallet. The issuer checks the payment and signs the blinded key, so the paying wallet and the key can never be linked.</p></article>
+      <article class="hs" data-k="02" data-t="Launch" data-d="sig = ed25519.sign(key, launch) → metadata"><b>02 · Launch</b><h3>Every coin carries its dev's key</h3><p>Each coin launched through SOCIAL is signed by the dev's key, and the signature and certificate ride in the coin's metadata. Anyone can check which key launched it, without asking SOCIAL.</p></article>
+      <article class="hs" data-k="03" data-t="Memory" data-d="record(key) = Σ coins across every wallet"><b>03 · Memory</b><h3>The record follows the key</h3><p>The board reads each key's coins from chain data: market cap, migration, when the dev sold and how much, holders after a day. A fresh wallet changes nothing. The key's history comes with it.</p></article>
+      <article class="hs" data-k="04" data-t="Trade" data-d="filter(feed, record) → buy"><b>04 · Trade</b><h3>Pick devs by what they did</h3><p>Traders filter new launches by record: nine launches and no dumps, or a key with no past. A dev who rugs can mint a new key, pay again and start at zero. A good dev builds a name and never shows a face.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 RECORD -->
+<section class="st" id="record">
+  <header class="eyebrow rv"><span>11</span>What a record shows</header>
+  <h2 class="split">Facts from the chain. <em>No verdicts.</em></h2>
+  <div class="facts stack">
+    <div class="fact card rv" data-n="01" style="--i:0"><b>Coins launched</b><p>Every coin the dev's wallet has minted, counted by Jupiter. With a key, across every wallet the key used.</p></div>
+    <div class="fact card rv" data-n="02" style="--i:1"><b>Migrated</b><p>How many of those coins ever completed their curve and moved to a real pool. A rate, not a promise.</p></div>
+    <div class="fact card rv" data-n="03" style="--i:2"><b>Dev holds</b><p>The share of this coin's supply still in the dev's wallet right now.</p></div>
+    <div class="fact card rv" data-n="04" style="--i:3"><b>Mint and freeze</b><p>Whether the dev can still print more supply or freeze holders' tokens.</p></div>
+    <div class="fact card rv" data-n="05" style="--i:4"><b>Organic score</b><p>Jupiter's 0 to 100 read of how much trading looks like real people rather than bots.</p></div>
+    <div class="fact card rv" data-n="06" style="--i:5"><b>Holders and age</b><p>How many wallets hold it and how long ago its first pool opened.</p></div>
+  </div>
+</section>
+
+<!-- 07 VS -->
+<section class="st" id="vs">
+  <header class="eyebrow rv"><span>12</span>Why not KYC</header>
+  <h2 class="split">A badge says who you are. <em>A key says what you did.</em></h2>
+  <div class="vs card rv">
+    <div class="vs-col"><b>KYC badge</b>
+      <p>Your passport goes to an auditor</p><p>Checked once, at one moment</p><p>Says nothing about the next launch</p><p>Can be rented or faked</p><p>Trust the auditor</p></div>
+    <div class="vs-col on"><b>SOCIAL key</b>
+      <p>Nobody learns who you are</p><p>Every launch adds to it</p><p>Follows you to every fresh wallet</p><p>Costs money to replace</p><p>Anyone can verify it, offline</p></div>
+  </div>
+</section>
+
+<!-- HOOD -->
+<section class="hz" id="hood">
+  <div class="hz-pin">
+    <div class="hz-head"><header class="eyebrow"><span>13</span>Under the hood</header><h2 class="split">Real tech, <em>nothing to trust.</em></h2></div>
+    <div class="hz-track" id="hzTrack">
+    <article class="t card hz-card"><b>01 Blind RSA</b><p>A 2048-bit RSA blind signature over a full-domain hash of the dev's key, the construction standardised in RFC 9474. The issuer signs m·rᵉ and never learns m.</p><code>s = (m·rᵉ)ᵈ · r⁻¹ mod n</code></article>
+    <article class="t card hz-card"><b>02 Ed25519 keys</b><p>Dev keys are Ed25519, made in the browser with tweetnacl. The private half never leaves the device; launches are signed with it.</p><code>sig = sign(sk, launch)</code></article>
+    <article class="t card hz-card"><b>03 Offline checks</b><p>A launch carries the key, its certificate and the signature. Anyone with the issuer's public key can verify all three without calling SOCIAL.</p><code>sᵉ mod n == H(pk)</code></article>
+    <article class="t card hz-card"><b>04 Dev counts</b><p>Coins minted and coins migrated per dev wallet come from Jupiter's token data, the same audit fields its own app shows.</p><code>audit.devMints · audit.devMigrations</code></article>
+    <article class="t card hz-card"><b>05 Chain reads</b><p>A wallet lookup scans its latest Solana transactions and decodes pump.fun create events from the program logs: name, ticker, mint, creator, time.</p><code>logs → CreateEvent → creator</code></article>
+    <article class="t card hz-card"><b>06 One relay</b><p>The page may connect to this site only. Every read passes through its relay, so data providers see the relay, not you. No database, no analytics.</p><code>connect-src 'self'</code></article>
+    <article class="t card hz-card"><b>07 Prior art</b><p>Freenet's Ghost Keys use the same blind signature over an Ed25519 key to make anonymous identities backed by a donation. SOCIAL points the idea at the trenches.</p><code>donation → key → reputation</code></article>
+    <article class="t card hz-card"><b>08 Costs</b><p>Reading the board and looking up devs is free. A key costs a one-time mint in SOL when the mint opens. There is no subscription.</p><code>lookup: free · key: one mint</code></article>
+  </div>
+    <div class="hz-bar"><i id="hzBar"></i></div>
+  </div>
+</section>
+
+<!-- 09 LIMITS -->
+<section class="st" id="limits">
+  <header class="eyebrow rv"><span>14</span>Limits</header>
+  <h2 class="split">Where it stops, <em>said plainly.</em></h2>
+  <div class="lims">
+    <div class="lim rv"><b>The issuer is a server</b><span>Keys are signed by SOCIAL's issuer, like any mint. Blinding stops it from linking a payment to a key, not from refusing to sign.</span></div>
+    <div class="lim rv"><b>Timing</b><span>Paying for a key and launching a minute later can be matched by time. Wait, and pay from a wallet you never launch from.</span></div>
+    <div class="lim rv"><b>Only signed coins link</b><span>A dev who launches without a key is not tied to anything. The board shows that as "no key", which says something too.</span></div>
+    <div class="lim rv"><b>Facts, not verdicts</b><span>The record shows what the chain shows. A low migration rate can be bad luck. Read it, then decide.</span></div>
+    <div class="lim rv"><b>Per-wallet counts today</b><span>Until keys open, counts are per wallet, as Jupiter reports them. Keys are what join a dev's wallets into one record.</span></div>
+    <div class="lim rv"><b>Same key, same pseudonym</b><span>Everything signed with one key links to that key. That is the point, and it means a key can be tracked as a pseudonym.</span></div>
+  </div>
+</section>
+
+<!-- 10 TOKEN -->
+<section class="st" id="token">
+  <header class="eyebrow rv"><span>15</span>$SOCIAL</header>
+  <h2 class="split">The one thing here <em>that's public on purpose.</em></h2>
+  <div class="ca card rv" id="caBox"><div><b>Contract address</b><span>Posted here and in the pinned post at the same moment. Anyone posting one before that is not SOCIAL.</span></div><span class="pill">not live</span></div>
+</section>
+
+<!-- 11 FAQ -->
+<section class="st" id="faq">
+  <header class="eyebrow rv"><span>16</span>FAQ</header>
+  <h2 class="split">The obvious <em>questions.</em></h2>
+  <div class="faq">
+    <details class="rv"><summary>What is SOCIAL?</summary><p>An anonymous social network built on what the chain already records. Today it reads every new launch, every dev wallet's history and the money between wallets, live. Keys are how people join it: an identity that can prove its on-chain record and never reveals the wallet behind it. The key mint opens with $SOCIAL.</p></details>
+    <details class="rv"><summary>Is this KYC?</summary><p>No. Nobody, SOCIAL included, learns who you are. A key proves it was paid for and shows what was launched with it. It never shows a name, a face or the wallet that paid.</p></details>
+    <details class="rv"><summary>Can SOCIAL see which wallet bought my key?</summary><p>No. The issuer signs a blinded number, so it cannot match the signature it made to the key you end up with. It can see that someone paid, and when.</p></details>
+    <details class="rv"><summary>What stops a rugger from just making a new key?</summary><p>Nothing, except that it costs a new mint and starts with no history. On a board where traders filter by record, a key with no past is a signal in itself.</p></details>
+    <details class="rv"><summary>Where do the numbers come from?</summary><p>Coins minted, coins migrated, dev holdings, authorities and organic score come from Jupiter's token data. Wallet lookups read Solana directly through a public RPC. Nothing is invented: a dash means there is no data.</p></details>
+    <details class="rv"><summary>What is a migration?</summary><p>A pump.fun coin starts on a bonding curve. When enough people buy, it completes the curve and moves to a real pool. The migration count is how many of a dev's coins got that far.</p></details>
+    <details class="rv"><summary>Do I need a key to use the board?</summary><p>No. The board and every lookup are free and need no wallet. Keys are for devs who want their record to travel with them.</p></details>
+    <details class="rv"><summary>What if I lose my key?</summary><p>Keep its file safe. A lost key cannot be recovered by anyone, SOCIAL included, because nobody else ever had it. You can mint a new one, which starts with no history.</p></details>
+    <details class="rv"><summary>Is my lookup private?</summary><p>Lookups go through SOCIAL's relay, so Jupiter and the RPC see the relay rather than you. The relay has no database and no analytics; it holds answers for a few seconds of cache, then forgets them. Like any website, the host keeps standard request logs.</p></details>
+    <details class="rv"><summary>How does launching on pump.fun work here?</summary><p>Your wallet creates the coin and pays for it. SOCIAL stores the image and details, PumpPortal builds the pump.fun transaction, you sign it in your wallet, and a fresh mint key made in this page signs it too. SOCIAL never holds your keys or your SOL. PumpPortal adds its own small fee to the first buy, and your wallet shows every amount before you sign.</p></details>
+    <details class="rv"><summary>Why does StonkFun open in its own tab?</summary><p>A StonkFun coin is paired with a stock or token and set up by StonkFun itself, so the launch happens on StonkFun's site. SOCIAL gets your details and image ready, and once the coin is live you can record it under your anon ID from the dev wallet.</p></details>
+    <details class="rv"><summary>What does signing a launch with my anon ID record?</summary><p>One memo on Solana with the coin's address, your anon ID's public key and its signature, sent from the coin's dev wallet. The board shows a coin only when both check out: the signature matches the anon ID and the sender is the wallet that created the coin. It links your coins to each other, not to you.</p></details>
+    <details class="rv"><summary>Is SOCIAL part of pump.fun or StonkFun?</summary><p>No. SOCIAL is independent and not affiliated with pump.fun, PumpPortal or StonkFun. It uses their public tools and links to their sites.</p></details>
+    <details class="rv"><summary>What is a signed post?</summary><p>A message signed by your anon ID, an Ed25519 key made and kept in this browser. The link carries the message, the public key and the signature, so anyone who opens it can check the post came from that anon without learning who it is. The key holds no funds. Clear this site's data and it is gone; New ID makes a fresh one.</p></details>
+    <details class="rv"><summary>Where does the Exposure read come from?</summary><p>Straight from Solana: the wallet's balance, the tokens it holds, its latest 1,000 transactions, the wallet that paid it first and who else that wallet paid. A tell is a fact an observer could use to link the wallet to others. It is a count of public facts, not a judgement.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="sr" aria-live="polite" id="sr"></div>
+<script src="/assets/js/vendor/nacl-fast.min.js"></script>
+<script type="module" src="/assets/js/app.js?v=7"></script>
+</body>
+</html>
