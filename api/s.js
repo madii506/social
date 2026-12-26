@@ -191,7 +191,7 @@ export default async function handler(req, res) {
   const a = String(req.query.a || '');
   try {
     if (a === 'recent') {
-      const j = await get(`${JUP}/recent`, {}, 8000);
+      const j = await get(`${JUP}/recent`, {}, 3000);
       return res.status(200).json({ t: Date.now(), rows: (Array.isArray(j) ? j : []).filter(clean).map(slim) });
     }
     if (a === 'chain') {
