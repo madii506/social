@@ -18,7 +18,10 @@ const sym = t => String(t.symbol || '').replace(/^\$+/, '');
 const say = t => { $('#sr').textContent = t; };
 async function apiPost(a, body) { const r = await fetch('/api/s?a=' + a, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'The relay did not answer.'); return j; }
 async function api(q) { const r = await fetch('/api/s?' + new URLSearchParams(q)); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'The data source did not answer.'); return j; }
-const icon = t => t.icon ? `<img src="${esc(t.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'${esc(sym(t).slice(0, 2))}'}))">` : `<span class="ph">${esc(sym(t).slice(0, 2) || '?')}</span>`;
+// token icons: no inline handlers (the CSP blocks them); a failed icon becomes initials and is not retried
+const badIcon = new Set();
+const icon = t => { const ini = esc(sym(t).slice(0, 2) || (t.name || '').slice(0, 2)); return t.icon && !badIcon.has(t.icon) ? `<img src="${esc(t.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="${ini}">` : `<span class="ph">${ini}</span>`; };
+addEventListener('error', e => { const el = e.target; if (!(el instanceof HTMLImageElement) || !el.hasAttribute('data-ph')) return; badIcon.add(el.getAttribute('src')); if (!el.dataset.ph) { el.remove(); return; } const s = document.createElement('span'); s.className = 'ph'; s.textContent = el.dataset.ph; el.replaceWith(s); }, true);
 
 // ---------- motion helpers
 function tween(el, to, fmt, d = 1000) {
@@ -770,7 +773,7 @@ async function launchPump() {
 }
 async function lnPairs() {
   const box = $('#lnPairs'), draw = () => {
-    box.innerHTML = LN.pairs.map(p => `<button type="button" class="pchip${LN.pair === p.symbol ? ' on' : ''}" data-p="${esc(p.symbol)}">${p.icon ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<b>${esc(p.symbol)}</b><span class="mono">${p.price == null ? '—' : '$' + (p.price >= 100 ? p.price.toFixed(2) : p.price.toPrecision(4))}</span>${p.change == null ? '' : `<em class="${p.change >= 0 ? 'up' : 'dn'}">${p.change >= 0 ? '+' : ''}${p.change.toFixed(2)}%</em>`}</button>`).join('');
+    box.innerHTML = LN.pairs.map(p => `<button type="button" class="pchip${LN.pair === p.symbol ? ' on' : ''}" data-p="${esc(p.symbol)}">${p.icon ? `<img src="${esc(p.icon)}" alt="" referrerpolicy="no-referrer" data-ph="">` : ''}<b>${esc(p.symbol)}</b><span class="mono">${p.price == null ? '—' : '$' + (p.price >= 100 ? p.price.toFixed(2) : p.price.toPrecision(4))}</span>${p.change == null ? '' : `<em class="${p.change >= 0 ? 'up' : 'dn'}">${p.change >= 0 ? '+' : ''}${p.change.toFixed(2)}%</em>`}</button>`).join('');
   };
   try { LN.pairs = (await api({ a: 'pairs' })).rows || []; } catch { LN.pairs = ['SOL', 'SPYx', 'NVDAx', 'TSLAx', 'HOODx', 'MSTRx', 'AAPLx', 'QQQx'].map(symbol => ({ symbol })); }
   draw();
