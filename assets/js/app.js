@@ -105,7 +105,7 @@ async function loadChain() {
   try {
     const j = await api({ a: 'chain' }); if (j.slot == null) throw new Error('no slot');
     chainBase = { slot: j.slot, at: performance.now(), ms: j.slotMs && j.slotMs > 200 && j.slotMs < 900 ? j.slotMs : 400 };
-    if (j.tps != null) tween($('#tpsN'), j.tps, int, 800); if (j.userTps != null) tween($('#utpsN'), j.userTps, int, 800);
+    if (j.tps != null) tween($('#tpsN'), j.tps, int, 800); const one = j.userTps == null || (j.tps && Math.abs(j.userTps - j.tps) <= Math.max(1, j.tps * .005)); $('#utpsN').parentElement.hidden = one; if (!one) tween($('#utpsN'), j.userTps, int, 800);
     if (j.slotIndex != null && j.slotsInEpoch) { const k = j.slotIndex / j.slotsInEpoch; $('#epBar').style.width = (k * 100).toFixed(1) + '%'; const left = (j.slotsInEpoch - j.slotIndex) * chainBase.ms / 1000; $('#epTxt').textContent = `epoch ${int(j.epoch)} · ${Math.round(k * 100)}% · ${left > 86400 ? Math.floor(left / 86400) + 'd ' : ''}${Math.floor(left % 86400 / 3600)}h left`; }
   } catch (e) { if (!chainBase) $('#slotN').textContent = 'reconnecting'; }
 }
@@ -445,6 +445,8 @@ let perf = [];
 async function loadPerf() {
   try {
     const j = await api({ a: 'perf' }); perf = (j.pts || []).filter(p => p.tps != null); if (!perf.length) return;
+    LN.oneSeries = perf.every(p => p.user == null || Math.abs(p.user - p.tps) <= Math.max(1, p.tps * .005));
+    $('#lgUser').hidden = LN.oneSeries; $('#lgAll').lastChild.textContent = LN.oneSeries ? 'transactions per second' : 'all transactions'; $('#kUserL').textContent = LN.oneSeries ? 'tx/s, last minute' : 'non-vote tx/s, last minute';
     drawTps(); const st = $('#chainState'); st.textContent = 'live'; st.classList.add('ok'); const last = perf[perf.length - 1];
     $('#tpsNow').textContent = `${int(last.tps)} tx/s now`; if (last.user != null) tween($('#kUser'), last.user, int, 900);
     const ms = perf.map(p => p.slotMs).filter(Boolean); if (ms.length) tween($('#kBlock'), ms.reduce((a, b) => a + b, 0) / ms.length, v => Math.round(v) + ' ms', 900);
@@ -454,13 +456,13 @@ function drawTps() {
   const W = 900, H = 260, P = perf, mx = Math.max(...P.map(p => p.tps)) * 1.1, X = i => i / Math.max(1, P.length - 1) * W, Y = v => H - 10 - v / mx * (H - 24);
   const smooth = pts => pts.map((q, i) => { if (!i) return `M${q[0].toFixed(1)} ${q[1].toFixed(1)}`; const a = pts[i - 1], cx = (a[0] + q[0]) / 2; return `C${cx.toFixed(1)} ${a[1].toFixed(1)} ${cx.toFixed(1)} ${q[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }).join(' ');
   const l1 = smooth(P.map((p, i) => [X(i), Y(p.tps)])), l2 = smooth(P.map((p, i) => [X(i), Y(p.user || 0)]));
-  $('#tpsLine').setAttribute('d', l1); $('#tpsArea').setAttribute('d', l1 + ` L${W} ${H} L0 ${H} Z`); $('#uLine').setAttribute('d', l2); $('#uArea').setAttribute('d', l2 + ` L${W} ${H} L0 ${H} Z`);
+  $('#tpsLine').setAttribute('d', l1); $('#tpsArea').setAttribute('d', l1 + ` L${W} ${H} L0 ${H} Z`); $('#uLine').setAttribute('d', LN.oneSeries ? '' : l2); $('#uArea').setAttribute('d', LN.oneSeries ? '' : l2 + ` L${W} ${H} L0 ${H} Z`);
   if (!$('#tpsGrid').children.length) $('#tpsGrid').innerHTML = [0, 1, 2, 3, 4].map(i => `<line x1="0" x2="${W}" y1="${10 + i * (H - 24) / 4}" y2="${10 + i * (H - 24) / 4}" stroke="rgba(0,0,0,.06)" vector-effect="non-scaling-stroke"/>`).join('');
-  for (const id of ['#tpsLine', '#uLine']) { const pa = $(id); if (pa._drawn || still) continue; pa._drawn = 1; const L = pa.getTotalLength(); pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L; pa.getBoundingClientRect(); pa.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.2,.7,.1,1)'; pa.style.strokeDashoffset = 0; setTimeout(() => { pa.style.strokeDasharray = ''; pa.style.transition = ''; }, 2400); }
+  for (const id of ['#tpsLine', '#uLine']) { const pa = $(id); if (pa._drawn || still || !pa.getAttribute('d')) continue; pa._drawn = 1; const L = pa.getTotalLength(); pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L; pa.getBoundingClientRect(); pa.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.2,.7,.1,1)'; pa.style.strokeDashoffset = 0; setTimeout(() => { pa.style.strokeDasharray = ''; pa.style.transition = ''; }, 2400); }
 }
 function tpsHover() {
   const svg = $('#tpsChart'); if (!svg) return;
-  svg.addEventListener('pointermove', e => { if (!perf.length) return; const r = svg.getBoundingClientRect(), k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), i = Math.round(k * (perf.length - 1)), p = perf[i]; const x = i / Math.max(1, perf.length - 1) * 900; const c = $('#tpsCur'); c.setAttribute('x1', x); c.setAttribute('x2', x); c.setAttribute('opacity', 1); const mins = perf.length - 1 - i; $('#tpsHover').textContent = `${mins ? mins + ' min ago' : 'last minute'} · ${int(p.tps)} tx/s · ${int(p.user)} non-vote`; });
+  svg.addEventListener('pointermove', e => { if (!perf.length) return; const r = svg.getBoundingClientRect(), k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), i = Math.round(k * (perf.length - 1)), p = perf[i]; const x = i / Math.max(1, perf.length - 1) * 900; const c = $('#tpsCur'); c.setAttribute('x1', x); c.setAttribute('x2', x); c.setAttribute('opacity', 1); const mins = perf.length - 1 - i; $('#tpsHover').textContent = `${mins ? mins + ' min ago' : 'last minute'} · ${int(p.tps)} tx/s${LN.oneSeries ? '' : ' · ' + int(p.user) + ' non-vote'}`; });
   svg.addEventListener('pointerleave', () => { $('#tpsCur').setAttribute('opacity', 0); $('#tpsHover').textContent = ''; });
 }
 
