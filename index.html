@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/s.css?v=8">
+<link rel="stylesheet" href="/assets/css/s.css?v=9">
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -107,11 +107,11 @@
     <div class="card tpsc rv">
       <div class="card-h"><b>Solana throughput, last hour</b><span class="mono" id="tpsNow">— tx/s</span></div>
       <svg class="chart big" id="tpsChart" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7BFA" stop-opacity=".28"/><stop offset="1" stop-color="#3A7BFA" stop-opacity="0"/></linearGradient><linearGradient id="ug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B4DF7" stop-opacity=".3"/><stop offset="1" stop-color="#8B4DF7" stop-opacity="0"/></linearGradient></defs><g id="tpsGrid"></g><path id="tpsArea" fill="url(#tg)"/><path id="tpsLine" fill="none" stroke="#3A7BFA" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path id="uArea" fill="url(#ug)"/><path id="uLine" fill="none" stroke="#8B4DF7" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="tpsCur" x1="0" x2="0" y1="0" y2="260" stroke="rgba(11,11,12,.25)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" opacity="0"/></svg>
-      <div class="legend mono"><span><i style="background:#3A7BFA"></i>all transactions</span><span><i style="background:#8B4DF7"></i>non-vote (people and programs)</span><span id="tpsHover" class="hov"></span></div>
+      <div class="legend mono"><span id="lgAll"><i style="background:#3A7BFA"></i>all transactions</span><span id="lgUser"><i style="background:#8B4DF7"></i>non-vote (people and programs)</span><span id="tpsHover" class="hov"></span></div>
     </div>
     <div class="live-k">
       <div class="card kk rv tilt"><b class="mono" id="kSlot">—</b><span>current slot</span></div>
-      <div class="card kk rv tilt"><b class="mono" id="kUser">—</b><span>non-vote tx/s, last minute</span></div>
+      <div class="card kk rv tilt"><b class="mono" id="kUser">—</b><span id="kUserL">non-vote tx/s, last minute</span></div>
       <div class="card kk rv tilt"><b class="mono" id="kBlock">—</b><span>average slot time</span></div>
       <div class="card kk rv tilt"><b class="mono" id="kLaunch">—</b><span>new launches per minute</span></div>
     </div>
@@ -411,6 +411,6 @@
 
 <div class="sr" aria-live="polite" id="sr"></div>
 <script src="/assets/js/vendor/nacl-fast.min.js"></script>
-<script type="module" src="/assets/js/app.js?v=8"></script>
+<script type="module" src="/assets/js/app.js?v=9"></script>
 </body>
 </html>
