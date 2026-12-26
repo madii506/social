@@ -42,27 +42,19 @@ const sess = new Map(); const t0Sess = Date.now(); const ticks = [];
 async function loadRecent() {
   try {
     const j = await api({ a: 'recent' }); recent = j.rows || [];
-    let fresh = 0; for (const t of recent) if (!sess.has(t.id)) { sess.set(t.id, { ...t, seenAt: Date.now() }); if (!firstLoad && fresh < 4) { const k = kind(t.devMints) || 'key'; setTimeout(() => bgfx.ripple(k), fresh * 700); fresh++; } }
+    let fresh = 0; for (const t of recent) { const old = sess.get(t.id); if (old) { sess.set(t.id, { ...old, ...t }); continue; } sess.set(t.id, { ...t, seenAt: Date.now() }); if (!firstLoad && fresh < 4) { const k = kind(t.devMints) || 'key'; setTimeout(() => bgfx.ripple(k), fresh * 700); fresh++; } }
     const ts = recent.map(t => Date.parse(t.created)).filter(isFinite), spanM = ts.length > 1 ? (Math.max(...ts) - Math.min(...ts)) / 60000 : 0;
     const km = recent.filter(t => t.devMints != null);
     if (spanM > 0) ticks.push({ t: Date.now(), rate: (ts.length - 1) / spanM, ser: km.length ? km.filter(t => t.devMints >= 100).length / km.length : 0 }); if (ticks.length > 90) ticks.shift();
     $('#boardState').textContent = 'live'; $('#boardState').classList.add('ok');
-    stats(); bars(); tapeFill(); serial(); if (tab === 'recent') board(); firstLoad = false;
+    bars(); tapeFill(); serial(); if (tab === 'recent') board(); firstLoad = false;
   } catch (e) { $('#boardState').textContent = 'reconnecting'; $('#boardState').classList.remove('ok'); if (!recent.length) $('#rows').innerHTML = `<div class="empty">${esc(e.message)} Retrying.</div>`; }
 }
 async function loadTrending() { try { const j = await api({ a: 'trending' }); trending = j.rows || []; if (tab === 'trending') board(); } catch (e) { if (tab === 'trending') $('#rows').innerHTML = `<div class="empty">${esc(e.message)}</div>`; } }
-function stats() {
-  const m = recent.map(t => t.devMints).filter(v => v != null).sort((a, b) => a - b); if (!m.length) return;
-  const med = m.length % 2 ? m[(m.length - 1) / 2] : (m[m.length / 2 - 1] + m[m.length / 2]) / 2;
-  const share = f => m.filter(f).length / m.length * 100;
-  const S = { n: [recent.length, int], med: [med, int], serial: [share(v => v >= 100), v => Math.round(v) + '%'], first: [share(v => v <= 1), v => Math.round(v) + '%'], max: [m[m.length - 1], int] };
-  for (const el of $$('#stats b')) { const [v, f] = S[el.dataset.k]; tween(el, v, f, firstLoad ? 1400 : 700); }
-  $('#distN').textContent = `newest ${m.length} launches`;
-
-}
 function bars() {
   const m = recent.map(t => t.devMints).filter(v => v != null); if (!m.length) return;
   const B5 = [v => v <= 1, v => v >= 2 && v <= 9, v => v >= 10 && v <= 99, v => v >= 100 && v <= 999, v => v >= 1000];
+  const dn = $('#distN'); if (dn) dn.textContent = `newest ${m.length} launches`;
   $$('#bars .bar').forEach((b, i) => { const s = m.filter(B5[i]).length / m.length * 100; b.querySelector('em').textContent = Math.round(s) + '%'; b.dataset.w = s; if (b.dataset.vis) b.querySelector('u').style.width = Math.max(1.5, s) + '%'; });
 }
 function tapeFill() {
@@ -166,13 +158,14 @@ function resetScene() {
 }
 
 // ---------- board, with rows that slide into place
+const feed = () => [...sess.values()].sort((a, b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0)).slice(0, 80);
 function board() {
   const q = $('#boardQ').value.trim().toLowerCase();
-  let list = (tab === 'recent' ? recent : trending).slice();
+  let list = (tab === 'recent' ? feed() : trending).slice();
   if (filt !== 'all') list = list.filter(t => kind(t.devMints) === filt);
   if (q) list = list.filter(t => (t.name + ' ' + t.symbol).toLowerCase().includes(q));
   const box = $('#rows');
-  if (!list.length) { box.innerHTML = `<div class="empty">${(tab === 'recent' ? recent : trending).length ? 'Nothing matches that filter right now.' : 'Reading the launchpads…'}</div>`; return; }
+  if (!list.length) { box.innerHTML = `<div class="empty">${(tab === 'recent' ? feed() : trending).length ? 'Nothing matches that filter right now.' : 'Reading the launchpads…'}</div>`; return; }
   const before = new Map($$('.row', box).map(r => [r.dataset.id, r.getBoundingClientRect().top]));
   box.innerHTML = list.map(t => `<div class="row${!firstLoad && !seen.has(t.id) ? ' fresh' : ''}" data-id="${esc(t.id)}" role="button" tabindex="0">
     <div class="coin">${icon(t)}<span><b>${esc(t.name)}</b><small>$${esc(sym(t))} · ${esc(t.lp || 'launchpad')}</small></span></div>
@@ -906,11 +899,12 @@ function boot() {
   safe('bg', background); safe('reveals', reveals); safe('nav', navSpy); safe('how', how); safe('board', boardUI); safe('lookup', lookupUI); safe('same', sameUI); safe('mint', mintUI);
   safe('light', cardLight); safe('mani', manifesto); safe('blind', blindScene); safe('net', netGraph); safe('expo', expoUI); safe('post', postUI); safe('deck', deck); safe('launch', launchUI); safe('tilt', tilt); safe('tps', tpsHover); sharedPost(); safe('reset', resetScene); safe('hz', hzSetup); safe('hero', heroMotion); safe('mag', magnetic);
   addEventListener('scroll', () => hzTick(), { passive: true });
-  loadRecent(); setInterval(() => { if (!document.hidden) loadRecent(); }, 10000);
+  loadRecent(); setInterval(() => { if (!document.hidden) loadRecent(); }, 4000);
   safe('slot', slotLoop); loadChain(); loadPerf(); setInterval(() => { if (!document.hidden) loadPerf(); }, 60000); setInterval(() => { if (!document.hidden) loadChain(); }, 6000);
   safe('id', () => { anonId(); $('#idNew').addEventListener('click', () => anonId(true)); });
-  setInterval(() => { if (!document.hidden && tab === 'trending') loadTrending(); }, 30000);
-  setInterval(() => { if (!document.hidden) { toastTick(); $$('#rows .row').forEach(r => { const t = allTok().find(x => x.id === r.dataset.id); if (t) r.children[1].textContent = age(t.created); }); } }, 3800);
+  setInterval(() => { if (!document.hidden && tab === 'trending') loadTrending(); }, 15000);
+  setInterval(() => { if (!document.hidden) toastTick(); }, 3800);
+  setInterval(() => { if (!document.hidden) { $$('#rows .row').forEach(r => { const t = allTok().find(x => x.id === r.dataset.id); if (t) r.children[1].textContent = age(t.created); }); } }, 1000);
   setTimeout(toastTick, 1500);
 }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
